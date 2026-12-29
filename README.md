@@ -46,6 +46,10 @@ The case is designed around exactly these parts. Another board, card or cooler m
 
 ![Airflow](images/air.en.jpg)
 
+![Simulated airflow and temperatures](images/heat.en.png)
+
+Why the cooler fan is reversed: the CPU barely changes, but in the simulation the RAM runs about 12 °C cooler and the air at the M.2 slot about 30 °C cooler. The simulation solves flow and heat together on a 1.65 mm grid. It does not include the graphics card or the small fan on the motherboard, and the 2.6 mm gap between fan and cover is only about two grid cells wide. Trust the differences more than the absolute numbers.
+
 ## What is in the repository
 
 | Path | Contents |
