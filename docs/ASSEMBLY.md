@@ -16,9 +16,9 @@ Torx outside (M2.5 T8, M3 T10, M4 T20), cross or the same Torx inside. Standards
 | Frame posts to shelf | 4 × M4×20 from outside, 2 per side, Ø7 head counterbored | ends of the shelf, through its tenons | e; the 46×3 tenons sit in the post grooves and line up the posts; assemble on a flat plate, medium threadlocker, 2 N·m; do not paint the joints |
 | Frame top | 4 × M3×20 from the ends, heads counterbored: 2 left under the panel, 2 right at the ports | through the posts into the ends of the top | e; sits between the posts; must come off to insert the card |
 | GPU at the ports | the 4 original screws of the removed bracket, countersunk, from outside | through the 1.2 mm wall of the right post into the card | p; position and length ±1 mm, measure on the card; thin wall: crosswise, 0.3 N·m |
-| GPU far end | 2 × M2.5 | through the black end bracket, slotted holes 2.9×5 | p; take thread and length from the card, add 1.5 mm for the bracket |
+| GPU far end | 2 × M3×5 | through the black end bracket, slotted holes 3.4×5 | measured 2026-12-29: the original screw is M3, Torx T4, ≈3.5 mm under the head, plus 1.5 mm for the bracket |
 | GPU end bracket, 1.5 mm steel | 2 × M3×8, slotted holes 3.4×6 | shelf | e; the card rests on rubber, the screws only stop it from sliding |
-| K33UF-BK riser slot | 2 × M3×8 from the front | 2 bosses under the shelf | e; holes from the manufacturer's STEP; fasten after the card; the boss height follows from 13.8 mm between the card body and the end of its contacts (s, PCIe standard and STEP) |
+| K33UF-BK riser slot | 2 × M3×8 from the front | 2 bosses under the shelf | e; holes from the manufacturer's STEP; fasten after the card; the boss height follows from 14.1 mm between the card body and the end of its contacts (measured 2026-12-29) |
 | Motherboard | 4 × M3×6 | 6.5 mm standoffs in the tray | holes s, Mini-ITX 2.0; at least 6.35 mm (s); standoffs are pressed into the tray |
 | Tray, 1.5 mm steel | 3 × M3×6 from below, 2 × M3×8 countersunk at the top | floor and frame lugs | e; the lower threads are cut straight into the sheet: a nut would be in the way of the board |
 | Floor | from the sides through the posts: right 2 × M3×10, left 2 × M3×8, countersunk | 2.1 mm walls of the floor | e; plus 3 tray screws; few turns, do not overtighten. The left ones are hidden by the end panel |
@@ -37,27 +37,27 @@ Both covers have a tongue that goes ≈10 mm behind the floor rim: 1 mm thick on
 
 The PCI bracket comes off and the card is held by the same 4 screws, from outside, through the 1.2 mm wall of the right post, which has windows for the ports and for air (as on the Mugitya FE9). This only fits this card. Keep the bracket; removing it may affect your warranty (e).
 
-1. On the bench remove the bracket, 4 Torx screws. Start two M2.5 screws through the end bracket into the far end of the card, do not tighten: the slotted holes let it settle on the shelf.
+1. On the bench remove the bracket, 4 Torx screws. Start two M3×5 screws through the end bracket into the far end of the card, do not tighten: the slotted holes let it settle on the shelf.
 2. The card goes in from above, 1.2 mm to the left of its place, and slides right at the bottom: the ports stick out ≈0.9 mm (STEP) and enter the windows. The weight rests on rubber pads.
 3. From outside the 4 original screws, crosswise, gently.
 4. The riser slot, which has been hanging on its cable, is pushed up onto the contacts: 2 × M3×8.
-5. End bracket to frame 2 × M3×8. Tighten the M2.5 last, through the window in the left end; the end panel goes on at the very end.
+5. End bracket to frame 2 × M3×8. Tighten the screws into the card last, through the window in the left end; the end panel goes on at the very end.
 6. The frame top does not touch the end bracket: 16 mm above it, 4 mm at the sides.
 
-To take the card out, lower the riser slot first: with the contacts in the slot it cannot slide sideways. The two M2.5 screws can also be reached in the finished case: remove the end panel, behind it a 62×28 mm window faces the screws.
+To take the card out, lower the riser slot first: with the contacts in the slot it cannot slide sideways. The two screws on the far end can also be reached in the finished case: remove the end panel, behind it a 62×28 mm window faces the screws.
 
-**Measure the card without its bracket before ordering the right post, to 0.1 mm:** [sheet 1](measure-1-gpu.en.png), view D. All these dimensions come from LanOC photos (±1 mm); a hobbyist STEP model disagrees by 1–2 mm on the screws and ≈3.6 mm on the depth of the ports:
+**Measure the card without its bracket before ordering the right post, to 0.1 mm:** [sheet 1](measure-1-gpu.en.png), view D. The screw positions and port heights were measured on 2026-12-29, though not precisely; the rest comes from LanOC photos (±1 mm). A hobbyist STEP model disagrees by 1–2 mm on the screws and ≈3.6 mm on the depth of the ports:
 
 | What | In the model |
 |---|---|
-| Pitch of the 4 screws, along the height × across the thickness | 81×27.7 mm (80×26 in the STEP) |
-| Body bottom to lower screws; fan side to nearer screws | 4.5; 6.4 mm |
+| Pitch of the 4 screws, along the height × across the thickness | 81×27.7 mm (measured; 80×26 in the STEP) |
+| Body bottom to lower screws; fan side to nearer screws | 4.5; 6.4 mm (measured) |
 | Screws: thread, length, head | M2.5 countersunk Torx, 4 mm, Ø4.7: assumption |
-| Port centres from the body bottom; from the fan side | 11.5 (HDMI), 33.9, 54.9, 75.9; 27.3 mm (≈23.7 in the STEP) |
+| Port centres from the body bottom; from the fan side | 12.5 (HDMI), 34.5, 55.7, 76.9 (measured); 27.3 mm (photo, ≈23.7 in the STEP) |
 | How far the ports stand out of the end | 0.86 mm (STEP) |
 | Does the bracket hold the PCB or the heatsink? | Not according to the TechPowerUp teardown; make sure when you remove it. If it does, this mount will not work |
 
-In a TechPowerUp photo of the end (scaled by the 4 screws, ±1 mm) HDMI sits ≈0.9 mm further from the lower screws than in the model: 12.4 instead of 11.5. The HDMI window in the post (17×7.6) then has almost no margin on the DisplayPort side: measure 9e first. The power connector niche is at 142…162.5 mm from the port end (TechPowerUp photo with a ruler, ±1): 8a and 8b on the same sheet.
+The middle of HDMI was measured 12.5 from the body bottom; a TechPowerUp photo of the end gave 12.4. Still not measured: the ports from the fan side (9i), how far they stand out, and the bracket screws. The power connector niche is at 141…161 mm from the port end and 9.9…31 from the fan side (measured 2026-12-29).
 
 ### Ports
 
@@ -88,9 +88,9 @@ The AXP90-X47 only mounts with vertical fins here. The AM5 pattern is a 90×54 m
 | 19d. M.2 heatsink edge to PCIe slot centre | 5.9 mm; 4.6 in an iXBT photo (p) | the riser plug is 7.1 thick: at 4.6 only ≈1 mm remains, try it |
 | 19e. CPU lid above the board | 7.6 mm; WikiChip says 7.98 ±0.6 | anything above 7.6 comes off the 2.6 mm between fan and cover |
 | 19f. Back of the board: socket plate and power heatsink | up to 5 mm; ≈4 in an iXBT photo (p) | 9 mm, then the solid cover |
-| GPU: body bottom to the end of the PCIe contacts | 13.8 mm (s; STEP; 13.2 ±0.6 from photos) | sets the riser slot height: move the shelf bosses by the difference |
-| GPU: body length without bracket | 242 mm (241 in the STEP) | the slotted holes of the end bracket take up to 1 mm |
-| GPU: body height without contacts | 97 mm (STEP, photos) | the frame window leaves 2 mm around the card |
+| GPU: body bottom to the end of the PCIe contacts | 14.1 mm (measured 2026-12-29; 13.8 in the STEP) | sets the riser slot height: move the shelf bosses by the difference |
+| GPU: body length without bracket | 241.5 mm (measured 2026-12-29; the specified 242 includes the bracket) | the slotted holes of the end bracket take ±1.3 mm |
+| GPU: body height without contacts | 97.8 mm (measured 2026-12-29; 111.9 with contacts, specified 112) | the frame window leaves 2 mm around the card, 2.5 at the end bracket |
 | Latch hook next to the contacts | 12×10.8 mm (STEP) | the shelf slot for it is 13×4.2 |
 | Latch of the plugged 8-pin beyond the board edge | 4.2 mm | 10 mm; a cutout in the floor lets you press it from below |
 
@@ -167,8 +167,8 @@ The same steps with moving parts are on the 3D page, "Assembly". Part numbers ar
 6. PSU: move it in ≈16 mm above the rim, lower it into the recess. From below 4 × 6-32×6.
 7. Feet: 4 × M4×10. Turn the right one half a turn: both reach 2 mm under the posts and carry them directly.
 8. On the bench assemble the port plate: switch with its wire into the holder, holder 2 × M3×8, keycap, USB-C 2 × M3×8, USB-A 2 × M2.5×16 through the 6 mm spacers. Pass the plugs through the left post and connect both USB cables, ATX 24 and the key wire while the RAM is out. Plate 4 × M3×8. Then the RAM: move the fan wire aside, bring the module in just above the floor rim, press until it clicks. Last the other end of the CPU cable into the PSU, over the RAM.
-9. On the bench: remove the GPU bracket (keep the 4 screws), attach the end bracket, start 2 × M2.5.
-10. Pull the GPU plug up through the 28×20 window. Lay the pads, lower the card 1.2 mm to the left, slide it right at the bottom. 4 original screws from outside, crosswise. Push the riser slot up onto the contacts, 2 × M3×8 from the front. End bracket 2 × M3×8, then tighten 2 × M2.5 through the window in the left end.
+9. On the bench: remove the GPU bracket (keep the 4 screws), attach the end bracket, start 2 × M3×5.
+10. Pull the GPU plug up through the 28×20 window. Lay the pads, lower the card 1.2 mm to the left, slide it right at the bottom. 4 original screws from outside, crosswise. Push the riser slot up onto the contacts, 2 × M3×8 from the front. End bracket 2 × M3×8, then tighten 2 × M3×5 through the window in the left end.
 11. Twist the flat 12V-2x6 a quarter turn in the left pocket, lay it flat above the card, plug it in until it clicks. Bend it only the flat way and without tension: the plug gets ≈5 mm of straight cable, CableMod recommends 35 (s), there is no more room. Check that it is not pressed against the window edge.
 12. Side plates: lower them 3 mm to the right into the shelf groove, slide left into the post groove. Foam strip on the upper tongue. Check the GPU plug first: afterwards it is only reachable with the top off.
 13. Lower the frame top between the posts, 4 × M3×20 from the ends. It locks the side plates. Screw 3 × M3×6 fully into the frame for the cover magnets, two at the front, one at the rear left. Mains cord from below. Check earth continuity. First power-on, check all fans.

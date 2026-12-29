@@ -13,7 +13,7 @@ JOB = {'lid': ((-P.TL - P.TGAP, -295, -8), '2 Верх рамы', 2.64, {'lid1':
 SUB = {'left': (0, 0, -8), 'shelf': (-17, -188, -8), 'right': (-298, 0, -8)}
 JOB |= {'left': (SUB['left'], '011 Стойка левая', 2.64, {'g': dict(front=F, left=L, right=R, top=T, back=K, AA=(*F, 10.85))}),
         'shelf': (SUB['shelf'], '012 Полка', 2.64, {'g': dict(front=F, left=L, right=R, top=T, bottom=B, AA=(*F, 39), II=(*R, 100))}),
-        'right': (SUB['right'], '013 Стойка правая', 2.64, {'g': dict(front=F, left=L, right=R, top=T, AA=(*F, 45.85), BB=((0, 1, 0), (0, 0, 1), 237.9))})}
+        'right': (SUB['right'], '013 Стойка правая', 2.64, {'g': dict(front=F, left=L, right=R, top=T, AA=(*F, 45.85), BB=((0, 1, 0), (0, 0, 1), 238.5))})}
 num = lambda t: [float(q.replace(',', '.').replace('−', '-')) for q in str(t).split(';')]
 
 def check(n, S, shape, mass):
@@ -85,7 +85,7 @@ cyls = lambda b: [((o := e.arcCenter()).toTuple(), 2 * e.radius()) for e in b.Ed
 PART = {
     'insert': ('cnc', '008', 'Вставка у карты', lambda: P.insert(), (-14.3, -212.4, -P.Z1), 2.64, dict(front=F, AA=(*B, -40)), []),
     'tray': ('laser', '009', 'Поддон платы', C.tray, (-C.TX0, -3, -3.5), 7.85, dict(front=F, left=L, bottom=B), []),
-    'rail': ('laser', '014', 'Рейка карты', C.rail, (-46, -C.RY0, -C.RZ0), 7.85, dict(front=F, left=L, top=T), [(7, y, z) for y in (30, 59) for z in (7.9, 18.9, 22.9)] + [(14 + C.BA + 27, 14 + C.BA + 27, 0), (14 + C.BA + 56, 14 + C.BA + 56, 0), (0, 7, 0), (0, C.RAIL_BEND, 0)]),
+    'rail': ('laser', '014', 'Рейка карты', C.rail, (-46 - C.RDX, -C.RY0, -C.RZ0), 7.85, dict(front=F, left=L, top=T), [(6.5, y, z) for y in (31, 58.4) for z in (7.9, 18.9, 21.9)] + [(14 + C.BA + 28, 14 + C.BA + 28, 0), (14 + C.BA + 55.4, 14 + C.BA + 55.4, 0), (0, 6.5, 0), (0, C.RAIL_BEND, 0)]),
     'panel': ('laser', '007', 'Панель на торце', C.panel, (0, 0, 0), 7.85, dict(side=((0, 0, 1), (0, 1, 0))), [(12.5, 141.1, 0), (30.5, 141.1, 0), (21.5, 168.6, 0)]),
     'plate': ('laser', '016', 'Пластина портов', C.plate, (0, 0, 0), 2.67, dict(side=((0, 0, 1), (0, 1, 0))), [(11, 22.9, 0), (29, 22.9, 0), (20, 50.4, 0)]),
     'holder': ('print', '017', 'Держатель кнопки', Q.holder, (-P.PX - C.LT, -P.KY + 9.5, -P.ZM + 16.5), 1.07, dict(left=L, AA=((0, 1, 0), (0, 0, 1), 9.5)), []),

@@ -47,9 +47,10 @@ def tray_flat():
     return _plate(True).union(box(TX0, y, 3.5, TX2, 6, 5)).union(leg).clean().translate((-TX0, 17.5 + BA - 6, -3.5))
 TRAY_BEND = 17.5 + BA / 2                                # середина гиба от нижнего края развёртки
 
-# ---- рейка карты: стенка x 61,5…63, полка к полке рамы, x 46…60
+# ---- рейка карты: стенка x 62…63,5, полка к полке рамы, x 46,5…60,5. Чертится на RDX левее и сдвигается: карта 241,5, а не 242
 RZ0, RZ1, RY0, RTOP, RLO = 20.6, 47.4, 202.0, 303.0, 213.5
-RAIL_CARD, RAIL_FRAME = [(43.5, 232), (43.5, 261)], [(53, 28.5), (53, 39.5)]   # овалы: (z, y) 2,9×5 к карте; (x, z) 6×3,4 к раме
+RDX = .5
+RAIL_CARD, RAIL_FRAME = [(42.5, 233), (42.5, 260.4)], [(53 - RDX, 28.5), (53 - RDX, 39.5)]   # овалы: (z, y) 3,4×5 к карте, измерено 2026-12-29; (x, z) 6×3,4 к раме
 def slot2(x, y, w, h):
     """овал w×h с центром (x, y) вдоль z"""
     return cq.Workplane('XY', origin=(x, y, -1)).slot2D(max(w, h), min(w, h), 90 if h > w else 0).extrude(10)
@@ -58,19 +59,19 @@ def rail_flat():
     u = lambda y: y - 205 + 14 + BA; m = RZ0
     w = box(0, u(RLO), 0, RZ1 - m, u(RTOP), T).edges('|Z').chamfer(2).union(box(3, 14 + BA, 0, RZ1 - m - 3, u(RLO) + 3, T)).union(box(4, 14 - .5, 0, RZ1 - m - 4, 14 + BA, T))
     w = w.union(box(4, 0, 0, RZ1 - m - 4, 14, T).edges('|Z and <Y').chamfer(2))
-    for z, y in RAIL_CARD: w = w.cut(slot2(z - m, u(y), 2.9, 5))
+    for z, y in RAIL_CARD: w = w.cut(slot2(z - m, u(y), 3.4, 5))
     for x, z in RAIL_FRAME: w = w.cut(slot2(z - m, x - 46, 3.4, 6))
     return w.clean()
 RAIL_BEND = 14 + BA / 2
 def rail():
     a = box(RZ0, RLO, 61.5, RZ1, RTOP, 63).edges('|Z').chamfer(2).union(box(RZ0 + 3, 205, 61.5, RZ1 - 3, RLO + 3, 63))
-    for z, y in RAIL_CARD: a = a.cut(slot2(z, y, 2.9, 5).translate((0, 0, 60)))
+    for z, y in RAIL_CARD: a = a.cut(slot2(z, y, 3.4, 5).translate((0, 0, 60)))
     a = a.rotate((0, 0, 0), (0, 1, 0), 90).mirror('XY')                      # (z, y, x) -> (x, y, z)
     s = box(46, RZ0 + 4, 0, 60, RZ1 - 4, T).edges('|Z and <X').chamfer(2)
     for x, z in RAIL_FRAME: s = s.cut(slot2(x, z, 6, 3.4))
     s = s.rotate((0, 0, 0), (1, 0, 0), 90).mirror('XY').translate((0, RY0 + T, 0)).mirror('XY')
     if s.val().BoundingBox().zmin < 0: s = s.mirror('XY')
-    return a.union(s).union(ring('z', (60, 205), -90, RZ0 + 4, RZ1 - 4)).clean()
+    return a.union(s).union(ring('z', (60, 205), -90, RZ0 + 4, RZ1 - 4)).clean().translate((RDX, 0, 0))
 
 # ---- панель на торце: сталь 1,5, x 0…1,5, без гибки и винтов, держат 4 магнита в стойке. PZ0, PY0 - угол панели (z, y), середина ZM - по середине рамы
 PZ0, PY0 = ZM - 21.5, 2.9

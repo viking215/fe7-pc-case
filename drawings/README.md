@@ -17,7 +17,7 @@ Millimetres, scale and fits as on the sheets. STEP is the exact body, DXF is the
 | 008 | 8 | GPU side plate, 2 versions · Вставка у карты, 2 исполнения | [EN](cnc/SLAB.000000.008%20GPU%20side%20plate.pdf) · [RU](cnc/%D0%A1%D0%9B%D0%90%D0%91.000000.008%20%D0%92%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0%20%D1%83%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B.pdf) | [STEP -01](cnc/SLAB.000000.008-01.step) · [STEP](cnc/SLAB.000000.008.step) |  |
 | 010 | 1 | Frame, assembly · Рама, сборочный | [EN](cnc/SLAB.000000.010%20AD%20Frame.pdf) · [RU](cnc/%D0%A1%D0%9B%D0%90%D0%91.000000.010%20%D0%A1%D0%91%20%D0%A0%D0%B0%D0%BC%D0%B0.pdf) |  |  |
 | 011 | 1a | Left post · Стойка левая | [EN](cnc/SLAB.000000.011%20Left%20post.pdf) · [RU](cnc/%D0%A1%D0%9B%D0%90%D0%91.000000.011%20%D0%A1%D1%82%D0%BE%D0%B9%D0%BA%D0%B0%20%D0%BB%D0%B5%D0%B2%D0%B0%D1%8F.pdf) | [STEP](cnc/SLAB.000000.011.step) |  |
-| 012 | 1b | Shelf · Полка | [EN](cnc/SLAB.000000.012%20Shelf.pdf) · [RU](cnc/%D0%A1%D0%9B%D0%90%D0%91.000000.012%20%D0%9F%D0%BE%D0%BB%D0%BA%D0%B0.pdf) | [STEP](cnc/SLAB.000000.012.step) | GPU, riser · карта, райзер |
+| 012 | 1b | Shelf · Полка | [EN](cnc/SLAB.000000.012%20Shelf.pdf) · [RU](cnc/%D0%A1%D0%9B%D0%90%D0%91.000000.012%20%D0%9F%D0%BE%D0%BB%D0%BA%D0%B0.pdf) | [STEP](cnc/SLAB.000000.012.step) | riser · райзер |
 | 013 | 1c | Right post · Стойка правая | [EN](cnc/SLAB.000000.013%20Right%20post.pdf) · [RU](cnc/%D0%A1%D0%9B%D0%90%D0%91.000000.013%20%D0%A1%D1%82%D0%BE%D0%B9%D0%BA%D0%B0%20%D0%BF%D1%80%D0%B0%D0%B2%D0%B0%D1%8F.pdf) | [STEP](cnc/SLAB.000000.013.step) | GPU, motherboard · карта, плата |
 
 ## Laser cutting · Лазерная резка
@@ -26,7 +26,7 @@ Millimetres, scale and fits as on the sheets. STEP is the exact body, DXF is the
 |---|---|---|---|---|---|
 | 007 | 7 | End panel, steel 1.5 · Панель на торце, сталь 1,5 | [EN](laser/SLAB.000000.007%20End%20panel.pdf) · [RU](laser/%D0%A1%D0%9B%D0%90%D0%91.000000.007%20%D0%9F%D0%B0%D0%BD%D0%B5%D0%BB%D1%8C%20%D0%BD%D0%B0%20%D1%82%D0%BE%D1%80%D1%86%D0%B5.pdf) | [STEP](laser/SLAB.000000.007.step) · [DXF](laser/007-panel-st1.5.dxf) | USB cables · кабели USB |
 | 009 | 9 | Motherboard tray, steel 1.5 · Поддон платы, сталь 1,5 | [EN](laser/SLAB.000000.009%20Motherboard%20tray.pdf) · [RU](laser/%D0%A1%D0%9B%D0%90%D0%91.000000.009%20%D0%9F%D0%BE%D0%B4%D0%B4%D0%BE%D0%BD%20%D0%BF%D0%BB%D0%B0%D1%82%D1%8B.pdf) | [STEP](laser/SLAB.000000.009.step) · [DXF](laser/009-tray-st1.5.dxf) | motherboard · плата |
-| 014 | 10 | GPU end bracket, steel 1.5 · Рейка карты, сталь 1,5 | [EN](laser/SLAB.000000.014%20GPU%20end%20bracket.pdf) · [RU](laser/%D0%A1%D0%9B%D0%90%D0%91.000000.014%20%D0%A0%D0%B5%D0%B9%D0%BA%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B.pdf) | [STEP](laser/SLAB.000000.014.step) · [DXF](laser/014-bracket-st1.5.dxf) | GPU · карта |
+| 014 | 10 | GPU end bracket, steel 1.5 · Рейка карты, сталь 1,5 | [EN](laser/SLAB.000000.014%20GPU%20end%20bracket.pdf) · [RU](laser/%D0%A1%D0%9B%D0%90%D0%91.000000.014%20%D0%A0%D0%B5%D0%B9%D0%BA%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D1%8B.pdf) | [STEP](laser/SLAB.000000.014.step) · [DXF](laser/014-bracket-st1.5.dxf) |  |
 | 016 | 11 | Port plate, aluminium 2 · Пластина портов, алюминий 2 | [EN](laser/SLAB.000000.016%20Port%20plate.pdf) · [RU](laser/%D0%A1%D0%9B%D0%90%D0%91.000000.016%20%D0%9F%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BD%D0%B0%20%D0%BF%D0%BE%D1%80%D1%82%D0%BE%D0%B2.pdf) | [STEP](laser/SLAB.000000.016.step) · [DXF](laser/016-plate-al2.dxf) | USB cables · кабели USB |
 
 ## 3D printing · Печать

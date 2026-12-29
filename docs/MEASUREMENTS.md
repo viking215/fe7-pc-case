@@ -2,26 +2,33 @@
 
 [По-русски](MEASUREMENTS.ru.md) · [Parts](PARTS.md) · [Assembly](ASSEMBLY.md)
 
-**None of the items below has been measured on real hardware.** The numbers in the model come from specifications, standards, review photos or plain assumptions. Until an item is ticked, treat the parts in the "Blocks" column as preliminary and do not have them made.
+**Only the graphics card has been measured on real hardware, on 2026-12-29, and not completely: those items are ticked.** The other numbers in the model come from specifications, standards, review photos or plain assumptions. Until an item is ticked, treat the parts in the "Blocks" column as preliminary and do not have them made.
 
 If you own one of these components and a caliper, a number with the item ID and a photo in an issue would help. The sheets show where each ID is: [1, graphics card](measure-1-gpu.en.png), [2, cables and PSU](measure-2-cables.en.png), [3, motherboard](measure-3-board.en.png).
 
 ## 1. Graphics card, bracket removed: most important
 
-Accuracy 0.1 mm for item 9, 0.5 mm for the rest. Blocks: right post 013, shelf 012, end bracket 014.
+Accuracy 0.1 mm for item 9, 0.5 mm for the rest. Blocks: right post 013.
 
-- [ ] **9e. Middle of HDMI from the body bottom.** Model 11.5, a review photo suggests 12.4. Measure first: the window in the post has almost no margin
-- [ ] **9f, 9g, 9h. Port pitch.** Model 22.4 / 21 / 21
-- [ ] **9i. Middle of the ports from the fan side.** Model 27.3 (photo), ≈23.7 in a hobbyist STEP
-- [ ] **9a, 9b. Pitch of the 4 bracket screws.** Model 81 × 27.7 (photo), 80 × 26 in the STEP
-- [ ] **9c, 9d. Lower screws from the body bottom; nearer screws from the fan side.** Model 4.5 and 6.4
+- [ ] **9i. Middle of the ports from the fan side.** Measure first. Model 27.3 (photo), ≈23.7 in a hobbyist STEP
 - [ ] **Bracket screws: thread, length, head diameter.** Model M2.5, 4 mm, Ø4.7: assumption
 - [ ] **How far the ports stand out of the end.** Model 0.9 (STEP)
 - [ ] **Does the bracket hold the PCB or the heatsink?** Should not. If it does, this mount will not work
-- [ ] **1. Body bottom to the end of the PCIe contacts.** Model 13.8 (standard), 13.2 ±0.6 from photos. Sets the height of the riser slot
-- [ ] **5a–5d. The two screws on the far end: position, thread, depth.** Model 30 / 29 / 28, M2.5. A Printables model for the 5080/5090 FE lists M3
-- [ ] **8a–8d. Niche of the power connector.** Model 142 / 162.5 / 8.5 / 31 (photo with a ruler, ±1)
-- [ ] **2, 3, 4a, 4b, 6a, 6b, 7. Body height, PCB position, contacts, length, thickness, corner radius.** Model 97 / 34.5 / 46 / 130 / 242 / 40 / R15
+- [ ] **Item 9 once more, to 0.1 mm.** The first measurement was not precise, and the port windows leave only ≈0.5–1 mm
+- [ ] **Air windows between the bracket screws.** Model: 4 windows 16 × 15.5 at 19.2 pitch (photo)
+
+Measured and entered into the model:
+
+- [x] **9e. Middle of HDMI from the body bottom.** 12.5 (was 11.5), not precise
+- [x] **9f, 9g, 9h. Port pitch.** 22 / 21.2 / 21.2 (was 22.4 / 21 / 21), not precise
+- [x] **9a, 9b, 9c, 9d. Bracket screws.** 81 / 27.7 / 4.5 / 6.4, as in the model, not precise
+- [x] **1. Body bottom to the end of the PCIe contacts.** 14.1 (was 13.8)
+- [x] **2. Body height.** 97.8 (was 97); 111.9 with the contacts, specified 112
+- [x] **3, 4a, 4b, 6b. PCB position, contacts, thickness.** 34.5 / 46 / 130 / 40, as in the model
+- [x] **5a–5d. The two screws on the far end.** 29 / 27.4 / 29 (was 30 / 29 / 28). Thread M3 (was M2.5), T4 socket, ≈3.5 mm under the head; thread and length from a photo with a ruler
+- [x] **6a. Body length without bracket.** 241.5 (was 242)
+- [x] **7. Corner radius.** R15 ±1, traced on graph paper
+- [x] **8a–8d. Niche of the power connector.** 141 / 161 / 9.9 / 31 (was 142 / 162.5 / 8.5 / 31)
 
 ## 2. Motherboard: MSI MPG B850I Edge Ti WiFi
 
