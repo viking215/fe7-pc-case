@@ -1,9 +1,11 @@
 # Drawings · Чертежи
 
 Millimetres, scale and fits as on the sheets. STEP is the exact body, DXF is the 1:1 cutting outline (bend lines are only in the PDF).
+
 Размеры в миллиметрах, посадки указаны на листах. STEP — точное тело, DXF — контур реза 1:1 (линии гиба только в PDF).
 
 **Do not have a part made while its "Measure first" cell is not empty:** see [MEASUREMENTS](../docs/MEASUREMENTS.md).
+
 **Не отдавать деталь в работу, пока не измерено то, что указано в последнем столбце:** см. [список замеров](../docs/MEASUREMENTS.ru.md).
 
 ## CNC milling · Фрезеровка
