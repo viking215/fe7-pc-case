@@ -52,6 +52,8 @@ Why the cooler fan is reversed: the CPU barely changes, but in the simulation th
 
 ## What is in the repository
 
+**[Download everything as one ZIP](https://github.com/viking215/fe7-pc-case/archive/refs/heads/main.zip)** (about 30 MB). This is the easiest way to get the STEP and DXF files: "Save link as" on a file in the list saves a web page, and a partly downloaded STEP will not open.
+
 | Path | Contents |
 |---|---|
 | [`index.html`](https://viking215.github.io/fe7-pc-case/) | 3D model. Also works offline, just open the file |
