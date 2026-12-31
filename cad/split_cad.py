@@ -27,12 +27,12 @@ def split():
     f = frame()
     lz = box(-1, -1, -5, XL, 330, 80).union(box(-1, -1, -5, 60, YS, 80)).union(box(-1, 278, -5, 30, 300, 80)); rz = box(XR, -1, -5, 330, 330, 80).union(box(293, -1, -5, 330, YS, 80))
     L, R, M = f.intersect(lz), f.intersect(rz), f.cut(lz).cut(rz)
-    R = R.union(box(296, 184, 8, 310.5, YS, 18))                               # вторая опора под полку, сзади
+    R = R.union(box(296, 184, 8, 311.5, YS, 18))                               # вторая опора под полку, сзади
     M = M.cut(box(285, 202, 13, XR + .1, 213, 59.7))   # у портов корпус карты прямоугольный: скругление окна оставлено только щёками по 5 мм
     L, R = L.cut(groove(XL - TD, 206)), R.cut(groove(XR, GYR)); M = M.union(tongue(XL - TT, TYL, False)).union(tongue(XR, TYR, True))
     M = M.cut(box(10, 178, 24, 20, 209, 44))                                      # окно кабеля открыто в торец полки
     q = lip(8); L, M = L.cut(lip(XL - TD)), M.cut(q).cut(q.mirror('XZ', (0, 195, 0)))
-    L = L.cut(cq.Workplane('XY', origin=(0, 0, 24)).polyline([(16, YS), (17, YS - 1), (17.5, YS - 1), (17.5, YS + .5), (16, YS + .5)]).close().extrude(20))   # кромка паза под окном кабеля, 1×45°
+    L = L.cut(lip(XL).translate((0, YS - 202, 0)))                                   # низ окна кабеля в стойке, y 188: такая же фаска 1×45° по его контуру
     for z in ZL:
         L = L.cut(cyl((0, YB, z), 'x', 4.4, 30)).cut(cyl((-1, YB, z), 'x', 7.5, 3 + SEAT)); M = M.cut(cyl((XL - TT, YB, z), 'x', 3.3, DL[0]))
         R = R.cut(cyl((330, YB, z), '-x', 4.4, 40)).cut(cyl((W + 1, YB, z), '-x', 7.5, 1 + SEAT)); M = M.cut(cyl((XR + TT, YB, z), '-x', 3.3, DR[0]))

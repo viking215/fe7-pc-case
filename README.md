@@ -42,7 +42,7 @@ The case is designed around exactly these parts. Another board, card or cooler m
 - **Covers and end panel** are held by magnets. There are no screws on the large sides.
 - **Graphics card** is held by its own 4 bracket screws through the wall of the right post and by a small bracket on the other end.
 - **Power supply** stands on the floor. The mains cord plugs straight into it from below, so there is no mains wiring inside the case.
-- **Airflow:** no case fans. The cooler fan is turned round and blows out through the slotted cover. Calculated CPU temperature is ≈85 °C at 88 W and 24 °C in the room. This is a calculation, not a test.
+- **Airflow:** no case fans. The cooler fan is turned round and blows out through the slotted cover. Calculated CPU temperature is ≈82–85 °C at 88 W and 24 °C in the room. This is a calculation, not a test.
 
 ![Airflow](images/air.en.jpg)
 
@@ -52,12 +52,12 @@ Why the cooler fan is reversed: the CPU barely changes, but in the simulation th
 
 ## What is in the repository
 
-**[Download everything as one ZIP](https://github.com/viking215/fe7-pc-case/archive/refs/heads/main.zip)** (about 30 MB). This is the easiest way to get the STEP and DXF files: "Save link as" on a file in the list saves a web page, and a partly downloaded STEP will not open.
+**[Download everything as one ZIP](https://github.com/viking215/fe7-pc-case/archive/refs/heads/main.zip)** (about 12 MB). This is the easiest way to get the STEP and DXF files: "Save link as" on a file in the list saves a web page, and a partly downloaded STEP will not open.
 
 | Path | Contents |
 |---|---|
 | [`index.html`](https://viking215.github.io/fe7-pc-case/) | 3D model. Also works offline, just open the file |
-| [`drawings/`](drawings/README.md) | 15 drawings (PDF, English and Russian), STEP and DXF files, sorted by process: milling, laser, printing |
+| [`drawings/`](drawings/README.md) | 15 drawings (PDF, English and Russian; Russian GOST format, first-angle projection), STEP and DXF files, sorted by process: milling, laser, printing |
 | [`docs/PARTS.md`](docs/PARTS.md) | Parts to make and buy, screws, threads, materials |
 | [`docs/ASSEMBLY.md`](docs/ASSEMBLY.md) | Fasteners, cables, assembly in 14 steps |
 | [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md) | What has not been measured yet, and which parts depend on it |
@@ -70,14 +70,14 @@ Why the cooler fan is reversed: the CPU barely changes, but in the simulation th
 
 1. **Measure first.** The most important item is the port end of the RTX 5070 FE with its bracket removed. [The list](docs/MEASUREMENTS.md) shows which parts wait for which measurement.
 2. **Print a mock-up** before paying for metal. There are no STL files, but common slicers open STEP directly. The longest part is 322 mm. The fits on the drawings are meant for metal: for a printed copy, take 0.2–0.3 mm off the shelf tenons.
-3. **Then the metal.** Seven parts are milled from aluminium, four are laser-cut from sheet, and the covers, feet and button holder are printed.
+3. **Then the metal.** Seven parts are milled from aluminium, four are laser-cut from sheet, and the covers, feet and power key holder are printed.
 
 The milled frame is the expensive part: thin walls, holes in the ends of long parts, several setups. My own estimate for all seven milled parts is 27–40 machine hours. One machinist turned the job down.
 
 ![Assembly](images/steps.en.jpg)
 
 > [!WARNING]
-> **Mains voltage.** The power supply works from 110–240 V. Never open it. Unplug the cord before any work. The case is metal: check that every metal part has a reliable connection to protective earth before you switch it on. You build and use this at your own risk.
+> **Mains voltage.** The power supply works from 110–240 V. Never open it. Unplug the cord before any work. The case is metal: check that every metal part except the magnetic end panel has a reliable connection to protective earth before you switch it on. You build and use this at your own risk.
 
 ## How you can help
 

@@ -86,11 +86,11 @@ def panel():
 # ---- пластина портов: АМг3 2 мм, под панелью; на ней держатель кнопки и оба USB, к стойке 4 × М3×8 потай
 LZ0, LY0, LT = ZM - 20, 121.1, 2.0
 KEYSCR = 13.5                                            # винты держателя кнопки: z = ZM ± 13,5, y = KY
-PLATE_CSK = [(z, y, 3.4, 6) for y in PLSCR for z in (ZM - 16, ZM + 16)] + [(ZM + s * KEYSCR, KY, 3.4, 6) for s in (-1, 1)] + [(PAN_C[0], PAN_C[1] + s, 3.4, 6) for s in (-10, 10)] + [(PAN_A[0], PAN_A[1] + s, 2.9, 5) for s in (-10, 10)]   # z, y, отверстие, зенковка 90° с лица
+PLATE_CSK = [(z, y, 3.4, 6.4) for y in PLSCR for z in (ZM - 16, ZM + 16)] + [(ZM + s * KEYSCR, KY, 3.4, 6.4) for s in (-1, 1)] + [(PAN_C[0], PAN_C[1] + s, 3.4, 6.4) for s in (-10, 10)] + [(PAN_A[0], PAN_A[1] + s, 2.9, 5.6) for s in (-10, 10)]   # z, y, отверстие, зенковка 90° с лица: чуть больше головок по ГОСТ Р ИСО 14581 (6,3 и 5,5), над ними панель
 def plate(csk=True):
     """x листа = z модели, вид снаружи, лицо z = 2"""
     p = box(LZ0, LY0, 0, LZ0 + 40, LY0 + 66.8, LT, 3).cut(keywin(19.6, 1.5))
-    p = p.cut(slot2(*PAN_C, 7.2, 13.2)).cut(box(PAN_A[0] - 4.25, PAN_A[1] - 7.5, -1, PAN_A[0] + 4.25, PAN_A[1] + 7.5, 9, .5))
+    p = p.cut(slot2(*PAN_C, 7.2, 13.2)).cut(box(PAN_A[0] - 4.25, PAN_A[1] - 7, -1, PAN_A[0] + 4.25, PAN_A[1] + 7, 9, .5))
     for z, y, d, k in PLATE_CSK:
         p = p.cut(cyl((z, y, -1), 'z', d, 9))
         if csk: p = p.cut(cq.Workplane(obj=cq.Solid.makeCone(k / 2, d / 2, (k - d) / 2, cq.Vector(z, y, LT), cq.Vector(0, 0, -1))))
