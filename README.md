@@ -24,7 +24,7 @@ A flat Mini-ITX case, 318 × 322 × 73 mm without feet. The graphics card shows 
 | CPU cooler | Thermalright AXP90-X47, 47 mm |
 | Power supply | Thermaltake Toughpower SFX 750W |
 | Riser | ADT-Link K33UF-BK, PCIe 5.0 x16, 5 cm |
-| Front I/O | 1 × USB-C, 1 × USB-A, power button: an MX switch with a normal keycap |
+| Front I/O | 1 × USB-C, 1 × USB-A, power key: an MX switch with a normal keycap |
 
 <img src="images/size.en.jpg" width="640" alt="Dimensions">
 

@@ -18,7 +18,7 @@ For a trial fit everything except the rubber can be printed, see "Printing a moc
 
 ### Milled: aluminium AMg6 (Al-Mg6)
 
-AMg6 is a Russian grade. If you cannot get it, agree on a substitute with your shop; the threads and the thin walls are what matters.
+AMg6 is a Russian grade. The drawings also allow EN AW-5083, a similar alloy that is easier to find elsewhere. For anything else agree on a substitute with your shop; the threads and the thin walls are what matters.
 
 | No. | Part | Qty | Size | Machining | Files |
 |---|---|---|---|---|---|
@@ -41,12 +41,12 @@ The steel on the drawings, 08ps, is plain cold-rolled mild steel: DC01, SPCC or 
 |---|---|---|---|---|---|---|
 | 9 | Motherboard tray | 1 | 170×186×21 | steel 1.5 | Laser, **one 90° bend** (lower flange), flat pattern 169.5×203.8. M3 threads straight in the sheet: 3 in the flange (cut Ø2.5, then tap); 2 holes Ø3.4 countersunk 90° Ø6 at the rear (before cutting, check them against the assembled frame with the floor screwed on, or drill them in place: countersunk screws have no play); 4 holes Ø4.22 for press-in M3 standoffs (SO-M3-8: 6.5 mm above the sheet, Mini-ITX asks for at least 6.35); a 2 mm relief slot at the end of the flange. **Cut after measuring the motherboard:** the cutout for the backside heatsink is an assumption | DXF, drawing, STEP 009 |
 | 10 | GPU end bracket | 1 | 17×101×27 | steel 1.5 | Laser, **one 90° bend** (flange at the bottom), inside radius 1.5, flat pattern 115.3×26.8; no threads. **The holes are slotted** to absorb errors in the card dimensions: 2 slots 3.4×6 to the frame (±1.3 along the card), 2 slots 3.4×5 to the card (±0.8 in height), 27.4 apart, for M3. Screw position and thread were taken from a card on 2026-12-29; check against yours before cutting | DXF, drawing, STEP 014 |
-| 7 | End panel | 1 | 43×312×1.5, R3 corners | steel 1.5, **not stainless**: magnets hold it | Laser, **no bends, no screws**. Keycap square 19×19 R1.5, USB-C slot 13.2×7.2, USB-A opening 14×6.6. Only a cover: the ports sit on plate 11. It also hides 2 of the top screws. Paint dark graphite. Cut the USB openings after buying the cables | DXF, drawing, STEP 007 |
-| 11 | Port plate | 1 | 40×67×2, R3 corners | aluminium AMg3 (Al-Mg3), 2 mm | Laser, **no bends**, no threads. Behind the panel; carries the power key holder (18) and both USB ports. Keycap square 19.6×19.6 R1.5 with 2 × Ø3.4 for the holder; 4 × Ø3.4 to the post; USB-C slot 13.2×7.2 with 2 × Ø3.4 at 20 pitch; USB-A opening 14×8.5 with 2 × Ø2.9 at 20 pitch. Countersink all screw holes 90° from outside. USB openings after buying the cables | DXF, drawing, STEP 016 |
+| 7 | End panel | 1 | 43×312×1.5, R3 corners | steel 1.5, **not stainless**: magnets hold it | Laser, **no bends, no screws**. Keycap square 19×19 R1.5, USB-C slot 13.2×7.2, USB-A opening 14×6.6. Only a cover: the ports sit on plate 11. It also hides 2 of the top screws. Paint dark graphite. **Cut after measuring the USB cables and the keycap you bought** | DXF, drawing, STEP 007 |
+| 11 | Port plate | 1 | 40×67×2, R3 corners | aluminium AMg3 (Al-Mg3), 2 mm | Laser, **no bends**, no threads. Behind the panel; carries the power key holder (18) and both USB ports. Keycap square 19.6×19.6 R1.5 with 2 × Ø3.4 for the holder; 4 × Ø3.4 to the post; USB-C slot 13.2×7.2 with 2 × Ø3.4 at 20 pitch; USB-A opening 14×8.5 with 2 × Ø2.9 at 20 pitch. Countersink all screw holes 90° from outside. **Cut after measuring the USB cables and the keycap you bought** | DXF, drawing, STEP 016 |
 
 **Colour.** End panel, face of the port plate and feet: matt dark graphite, to match the RTX 5070 FE. Covers: light, to match the aluminium frame. Frame, top, floor and side plates: no paint and no anodising, the case is earthed through them. As a starting point hold RAL 9006 against the frame and RAL 7024 against the card (suggestion; NVIDIA publishes no code). Paint the face and the edges of the panel, 0.1 mm at most, and only prime the back, or it will stand proud of its recess. Port plate: paint the face only, 0.08 mm at most, the gap to the panel is 0.1.
 
-Flat patterns use K = 0.4, an assumption: whoever bends the part should recalculate for their tooling. The DXF files contain the cutting contour only, 1:1, mm; the bend line is on the drawing. Powder coat the steel parts after bending, the tray after its standoffs are pressed in. Leave bare the places that earth the case: threads, countersinks and the underside of the flange on the tray, the underside of the flange on the GPU end bracket, the back of the port plate; the drawings show them.
+Flat patterns use K = 0.4, an assumption: whoever bends the part should recalculate for their tooling. The DXF files contain the cutting contour only, 1:1, mm; the bend line is on the drawing. Powder coat the steel parts after bending, the tray after its standoffs are pressed in. Leave bare the places that earth the case: threads, standoff ends, countersinks and the underside of the flange on the tray, the underside of the flange on the GPU end bracket, the back of the port plate; the drawings show them.
 
 ### Printed
 
@@ -90,6 +90,7 @@ Do not use PLA: it is warm next to the cooler and PSU, and the slotted cover sit
 | — | Neodymium magnet Ø6×3 | 3 | Glued to the bottom of the cover pockets, they land on M3×6 screw heads. The covers weigh 82 and 151 g (model): check the force on a trial print |
 | — | Neodymium magnet Ø10×2 | 6 | 4 in the left post for the end panel (152 g), not above the recess floor; 2 in the solid cover, straight onto the steel tray. Check the force on a piece of 1.5 mm steel |
 | — | Self-adhesive foam, 0.5–1 mm | strip | On the upper tenon of the side plates, against rattling |
+| — | Thin adhesive tape, 0.1–0.15 mm | strip | On the inner side of the side plate tenons, 1–2 layers: the tenon has 0.2–0.4 mm of play in the grooves (assembly, step 12). Thickness calculated from the tolerances, adjust on assembly |
 
 ## Fasteners
 
@@ -132,7 +133,7 @@ Every screw in the model has a real hole. `checks/holes.sh` verifies them.
 | Screw | Clearance | Tapping drill, metal | Head |
 |---|---|---|---|
 | M2.5 | 2.9 | — (thread in the card, nuts at USB-A) | 90° countersink: Ø4.9 in the right post (GPU screws), Ø5.6 in the port plate (USB-A) |
-| M3 | 3.4 | 2.5 | on the surface. Top screws: Ø6 counterbore in both posts, 3 deep on the right, 3.1 below the panel recess on the left. Top of the tray: 90° countersink to Ø6. Lower end of the posts: 90° to Ø6.4, on the left from the floor of the panel recess, on the right sunk another 0.5 so that the head stays below the R4 corner. Port plate: 90° to Ø6.4 |
+| M3 | 3.4 | 2.5 | on the surface. Top screws: Ø6 counterbore in both posts, 3 deep on the right, 3.1 below the panel recess on the left. Top of the tray: 90° countersink to Ø6. Lower end of the posts: 90° to Ø6.4, on the left from the floor of the panel recess, on the right sunk another 0.9 so that the head stays below the R4 corner. Port plate: 90° to Ø6.4 |
 | M4 | 4.4 | 3.3 | in the foot from below; frame posts: Ø7.5 counterbore, 4.5 deep on the right, 4.9 below the panel recess on the left |
 | 6-32 | 3.9 | — (thread in the PSU) | 90° countersink Ø7.4 in the floor |
 
@@ -155,7 +156,7 @@ Same as the "Threads" mode of the 3D page. The depths are suggestions: blind hol
 | 1b Shelf | M4×0.7 | 4 | frame posts | left 12.5, right 13.8 | 14.5 / 17.5 and 16 / 19, from the tenon end |
 | 2 Top | M3×0.5 | 2 | left post, M3×20 from the end | 7.7 | through into the channel, 9 |
 | 2 Top | M3×0.5 | 2 | right post, M3×20 from the end | 9.9 | 11 / 13 |
-| 3 Floor | M3×0.5 | 4 | both posts, side screws | left 1.9, right 2.1 | through, 2.1 walls: 0.4 N·m max |
+| 3 Floor | M3×0.5 | 4 | both posts, side screws | left 1.5, right 2.1 | through, 2.1 walls: 0.4 N·m max |
 | 3 Floor | M4×0.7 | 4 | feet | 1.8 | through, 2 left, 3 right: 0.6 N·m max |
 | 9 Tray | M3×0.5 | 4 | motherboard, 6.5 mm standoffs | 4.4 | ready-made in the standoffs |
 | 9 Tray | M3×0.5 | 3 | floor | 1.5 | through the 1.5 sheet: 3 turns, 0.4 N·m max |

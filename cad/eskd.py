@@ -15,7 +15,7 @@ from OCP.gp import gp_Ax2, gp_Pnt, gp_Dir
 from OCP.BRepLib import BRepLib
 
 MAIN, THIN = .7, .25                                              # на А1 тонкая 0,3: тоньше нельзя (ГОСТ 2.303, табл. 2), см. Sheet.path
-REV = ('1', 'Все', '31.12.26')                                    # строка изменения в штампе (ГОСТ Р 2.503): номер, «Все» - выпущены новые листы, дата; None - изменений не было
+REV = ('2', 'Все', '31.12.26')                                    # строка изменения в штампе (ГОСТ Р 2.503): номер, «Все» - выпущены новые листы, дата; None - изменений не было
 FMT = {'A1': (841, 594), 'A2': (594, 420), 'A3': (420, 297)}
 num = lambda v: (f'{v:.2f}'.rstrip('0').rstrip('.') or '0').replace('.', ',').replace('-0', '0' if abs(v) < .005 else '-0')
 
@@ -71,6 +71,62 @@ def project(shape, n, u, hidden=False):
             BRepLib.BuildCurves3d_s(c)
             out[k] += [_poly(e) for e in cq.Shape.cast(c).Edges() if _real(e)]
     return out
+
+def plain(shape, n, u, h=2, L=4, w=1.4):
+    """проекция для мелкого наглядного изображения: без линий, которые слились бы с соседними (ГОСТ 2.303, 6; ГОСТ 2.305, 9.7), - дальних кромок уступов, стенок и фасок мельче h и дна отверстий, видного полоской уже w.
+    Где контур от этого порвался, короткая линия (до L) возвращается; оставшиеся короткие обрывки убираются"""
+    N, U = (np.array(q, float) / np.linalg.norm(q) for q in (n, u)); V = np.cross(N, U); E = shape.Edges(); key = {e.hashCode(): i for i, e in enumerate(E)}; far = set()
+    def box(s): b = s.BoundingBox(1e-3); return np.array([b.xmin, b.ymin, b.zmin, b.xmax, b.ymax, b.zmax])
+    B = [box(e) for e in E]
+    for f in shape.Faces():
+        b = box(f); m = f.normalAt().toTuple() if f.geomType() == 'PLANE' else (0, 0, 0)
+        for i in range(3):
+            t = b[i + 3] - b[i]; c = b[i] if N[i] > 0 else b[i + 3]
+            if not .02 < t < h or abs(m[i]) > .1: continue
+            for j in (key[e.hashCode()] for e in f.Edges()):       # дальние кромки узкой грани и сами её короткие стороны
+                q = B[j]
+                if max(abs(q[i] - c), abs(q[i + 3] - c)) < .01 or abs(q[i + 3] - q[i] - t) < .01 and max(q[k + 3] - q[k] for k in range(3) if k != i) < .01: far.add(j)
+    O = [(j, np.array(e.arcCenter().toTuple()), np.array(e.normal().toTuple()), e.radius()) for j, e in enumerate(E) if e.geomType() == 'CIRCLE']
+    def merges(p, q):                                                # окружность p сливается с соосной q, которая ближе к смотрящему: видна полоской уже w или почти касается её
+        (_, c, a, r), (_, d, b, R) = p, q; m = d - c; s = math.hypot(np.dot(m, U), np.dot(m, V))
+        return abs(np.dot(a, b)) > .999 and np.linalg.norm(np.cross(m, a)) < .01 and np.dot(m, N) > .01 and (s < w or r < R - .01 < 6 and (R - r) * abs(np.dot(a, N)) - s < w)
+    gone = {p[0] for p in O for q in O if merges(p, q)}
+    C = [np.array([(np.dot(p.toTuple(), U), np.dot(p.toTuple(), V)) for p in e.positions(np.linspace(0, 1, 2 if e.geomType() == 'LINE' else 65))]) for e in E]
+    A = np.vstack([c[:-1] for c in C]); D = np.vstack([c[1:] for c in C]) - A; own = np.concatenate([[j] * (len(c) - 1) for j, c in enumerate(C)]); keep, cut, arc = [], [], set()
+    def near(p, a, d): t = np.clip(((p[:, None] - a) * d).sum(2) / np.maximum((d ** 2).sum(1), 1e-12), 0, 1); return np.hypot(*np.moveaxis(a + t[..., None] * d - p[:, None], 2, 0))      # расстояния от точек p до отрезков a…a+d
+    for p in project(shape, n, u)['v']:                              # какому ребру принадлежит линия проекции
+        r = near(np.array([((1 - t) * a[0] + t * b[0], (1 - t) * a[1] + t * b[1]) for a, b in ((p[0], p[1]), (p[len(p) // 2 - 1], p[len(p) // 2]), (p[-2], p[-1])) for t in (.25, .5, .75)]), A, D) < .03
+        on = [j for j in set(own[r.any(0)]) if r[:, own == j].any(1).all()]
+        if not on or any(j not in far | gone for j in on): keep.append(p)
+        elif not all(j in gone for j in on): cut.append(p)
+        elif not any(E[j].IsClosed() for j in on): cut.append(p); arc.add(id(p))      # дуга угла, а не дно отверстия: её можно вернуть
+    P0 = {e.hashCode(): j for j, e in enumerate(E)}; of = {}         # в узких отверстиях и прорезях (до 6,5) - только их собственные стенки
+    for f in shape.Faces():
+        for e in f.Edges(): of.setdefault(e.hashCode(), []).append(f)
+    for f in shape.Faces():
+        if f.geomType() != 'PLANE' or np.dot(f.normalAt().toTuple(), N) < .1: continue
+        for q in f.innerWires():
+            m = np.array(f.normalAt().toTuple()); i = int(np.argmax(np.abs(m))); b = box(q); lev = np.dot(f.Center().toTuple(), m); mine = {P0[e.hashCode()] for r in q.Edges() for x in of[r.hashCode()] if x.hashCode() != f.hashCode() for e in x.Edges()}
+            if min(b[k + 3] - b[k] for k in range(3) if k != i) > 6.5: continue
+            R = np.array([(np.dot(p.toTuple(), U), np.dot(p.toTuple(), V)) for p in cq.Wire.positions(q, np.linspace(0, 1, 121)[:-1])]); T = np.roll(R, -1, 0)
+            def inside(m): return bool((((R[:, 1] > m[1]) != (T[:, 1] > m[1])) & (m[0] < (T[:, 0] - R[:, 0]) * (m[1] - R[:, 1]) / np.where(T[:, 1] == R[:, 1], 1e-12, T[:, 1] - R[:, 1]) + R[:, 0])).sum() % 2) and near(np.array([m]), R, T - R).min() > .06
+            def alien(p):
+                z = np.array(p); s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(z, axis=0).T))]); w3 = np.array([[np.interp(x * s[-1], s, z[:, k]) for k in (0, 1)] for x in (.4, .5, .6)])
+                if not all(inside(x) for x in w3): return False
+                on = [j for j in set(own[(near(w3, A, D) < .03).any(0)]) if (near(w3, A[own == j], D[own == j]).min(1) < .03).all()]
+                return bool(on) and not any(j in mine or max(np.dot(x.toTuple(), m) for x in E[j].positions([0, .5, 1])) > lev + .01 for j in on)
+            keep, cut = ([p for p in L0 if not alien(p)] for L0 in (keep, cut))
+    size = lambda p: sum(math.dist(a, b) for a, b in zip(p, p[1:]))
+    def free(p, R):                                                  # концы линии p, которых не касается ни одна другая из R
+        a = np.vstack([np.array(q[:-1]) for q in R if q is not p]); b = np.vstack([np.array(q[1:]) for q in R if q is not p]); return [e for e, x in zip((p[0], p[-1]), near(np.array([p[0], p[-1]]), a, b - a).min(1)) if x > .05]
+    while True:
+        F = [e for p in keep for e in free(p, keep)]; add = [c for c in cut if size(c) < L and not free(c, keep + (cut if id(c) in arc else [])) and any(min(math.dist(e, c[0]), math.dist(e, c[-1])) < .05 for e in F)]
+        if not add: break
+        keep += add; cut = [c for c in cut if not any(c is a for a in add)]
+    while True:
+        bad = [p for p in keep if size(p) < L and math.dist(p[0], p[-1]) > .05 and free(p, keep)]
+        if not bad: return dict(v=keep)
+        keep = [p for p in keep if not any(p is b for b in bad)]
 
 def outline(face, N, U):
     """контуры сечения по тонкому срезу: линии каждого контура в координатах вида"""
@@ -197,7 +253,7 @@ class Sheet:
         if TR[0] and first: s.first_angle(X - 58, H - 13)
     def first_angle(s, x, y):
         """только на английском листе: знак метода первого угла (ИСО 5456-2) и формат чертежа"""
-        K = dict(kind='frame'); s.path([[(x, y - 1.75), (x + 7, y - 3.5), (x + 7, y + 3.5), (x, y + 1.75), (x, y - 1.75)]], .5, **K); s.line(x - 1.5, y, x + 8.5, y, THIN, '3 1 .5 1', 'axis'); c = x + 14; s.line(c - 5, y, c + 5, y, THIN, '3 1 .5 1', 'axis'); s.line(c, y - 5, c, y + 5, THIN, '3 1 .5 1', 'axis')
+        K = dict(kind='frame'); s.path([[(x, y - 1.75), (x + 7, y - 3.5), (x + 7, y + 3.5), (x, y + 1.75), (x, y - 1.75)]], .5, **K); s.line(x - 1.5, y, x + 8.5, y, THIN, kind='axis'); c = x + 14; s.line(c - 5, y, c + 5, y, THIN, kind='axis'); s.line(c, y - 5, c, y + 5, THIN, kind='axis')
         for r in (1.75, 3.5): s.o.append(f'<circle cx="{c}" cy="{y}" r="{r}" stroke-width=".5"/>')
         for i, t in enumerate(('First-angle projection,', 'Russian GOST format,', 'dimensions in mm')): s.text(x + 21, y - 2.6 + 4 * i, t, 2.5, a='start', track=False)
     def _sign(s, x, y, h, raw=False, a=0, w=.35):
@@ -214,18 +270,19 @@ class Sheet:
     def notes(s, L, h=3.5, step=6, up=0):
         """технические требования над основной надписью; up - на сколько выше, если над ней стоит спецификация"""
         y = s.H - 65 - up - (len(L) - 1) * step
-        for t in L: s.text(s.W - 189, y, t, h, a='start'); y += step
+        for t in L: s.text(s.W - 189 + 5 * (t[0] != ' '), y, t, h, a='start'); y += step      # новый пункт - с абзацного отступа (ГОСТ Р 2.316-2023, 6.6)
         s.top = s.H - 65 - up - (len(L) - 1) * step - 5
-    def table(s, x, y, cols, rows, title=None, rh=8, h=3.5):
-        """таблица; строки не ниже 8 мм (ГОСТ 2.105)"""
+    def table(s, x, y, cols, rows, title=None, rh=8, h=3.5, join={}):
+        """таблица; строки не ниже 8 мм (ГОСТ 2.105); join - ячейки, общие для двух строк: {верхняя строка: {столбец: надпись}}"""
         s.tables.append(rows); W = x + sum(cols); K = dict(kind='table')
         if title: s.text(x, y - 2.5, title, 3.5, a='start')
         for r, row in enumerate(rows):
             X = x
-            for w, t in zip(cols, row):
-                q = str(t).split('\n'); [s.text(X + w / 2, y + r * rh + rh / 2 + h * .5 + (j - (len(q) - 1) / 2) * (h + 1.2), u, h) for j, u in enumerate(q)]; X += w
+            for c, (w, t) in enumerate(zip(cols, row)):
+                if c in join.get(r - 1, {}): X += w; continue
+                t = join.get(r, {}).get(c, t); q = str(t).split('\n'); [s.text(X + w / 2, y + r * rh + rh / 2 * (1 + (c in join.get(r, {}))) + h * .5 + (j - (len(q) - 1) / 2) * (h + 1.2), u, h) for j, u in enumerate(q)]; X += w
                 if max(s.tw(u, h) for u in q) > w - 1.5: s.dims.append(('ячейка', str(t), round(max(s.tw(u, h) for u in q), 1), w))
-        for r in range(len(rows) + 1): s.line(x, y + r * rh, W, y + r * rh, MAIN if r in (0, 1, len(rows)) else THIN, **K)
+        for r in range(len(rows) + 1): J = join.get(r - 1, {}); s.line(x + sum(cols[:max(J) + 1]) if J else x, y + r * rh, W, y + r * rh, MAIN if r in (0, 1, len(rows)) else THIN, **K)      # общие ячейки - подряд от левого края
         X = x
         for w in [0] + cols: X += w; s.line(X, y, X, y + rh * len(rows), MAIN, **K)
     def spec(s, rows):
@@ -431,7 +488,7 @@ class View:
         s.path([[P(R, a0 - e + (a1 - a0 + 2 * e) * i / 40) for i in range(41)]], THIN)
         for q, d in ((a0, -1), (a1, 1)): d = -d if sm else d; T, B = P(R, q), P(R, q - d * h); s.arrow(*T, T[0] - B[0], T[1] - B[1])      # наконечник - по хорде дуги
         s.angles.append((v, (x, y), a0, a1, t)); m = (a0 + a1) / 2; w = s.tw(t, 3.5) + 2
-        if dx is None: q = P(R - w / 2 - 1, m); return s.text(q[0], q[1] + 1.75, t)
+        if dx is None: assert 270 < m < 360, 'без полки - только ниже горизонтали: число вдоль дуги, со стороны вогнутости (ГОСТ 2.307, 5.28)'; return s.text(*P(R - GAP, m), t, 3.5, 'middle', 270 - m, False)
         a = P(R, m); b = (a[0] + dx, a[1] - dy); g = 1 if dx >= 0 else -1; s.line(*a, *b); s.line(*b, b[0] + g * w, b[1]); s.leads.append((a, b, t)); s.text(b[0] + g * w / 2, b[1] - GAP, t)
     def surf(v, x, y, dx, dy, L):
         """обозначение поверхности буквой на полке выноски (ГОСТ 2.316, 4.17): в требованиях потом «кроме поверхности А»"""
@@ -460,11 +517,11 @@ class View:
         a = v.p(x, y); s = v.s; q = (a[0] + dx, a[1] - dy)
         if leader: e = 1 if dx >= 0 else -1; s.line(*a, *q); s.line(*q, q[0] + e * 5, q[1]); s.text(q[0] + e * 2.5, q[1] - GAP, n, 5)
         else: s.text(q[0], q[1] + 2.5, n, 5)
-    def cross(v, x, y, r, M=0):
-        """центровые линии отверстия; M - резьба: тонкая дуга 3/4 окружности не ближе 0,8 мм к контуру (ГОСТ 2.311)"""
+    def cross(v, x, y, r, M=0, turn=0):
+        """центровые линии отверстия; M - резьба: тонкая дуга 3/4 окружности не ближе 0,8 мм к контуру (ГОСТ 2.311); дуга открыта справа вверху, turn - поворот разрыва против часовой, градусы: выноска с обозначением резьбы идёт к дуге"""
         a = v.p(x, y)
         if M:
-            q = max(M / 2 * v.k, r * v.k + .8); P = [(a[0] + q * math.cos(t), a[1] - q * math.sin(t)) for t in [math.radians(10 + 7.5 * i - 0) + math.pi / 2 for i in range(35)]]; v.s.path([P], THIN, kind='thread')
+            q = max(M / 2 * v.k, r * v.k + .8); P = [(a[0] + q * math.cos(t), a[1] - q * math.sin(t)) for t in [math.radians(100 + turn + 7.5 * i) for i in range(35)]]; v.s.path([P], THIN, kind='thread')
         R = max(r, M / 2) * v.k; d = dashes(2 * R + 4) if R >= 6 else ''; r = R + 2; v.s.line(a[0] - r, a[1], a[0] + r, a[1], THIN, d, 'axis'); v.s.line(a[0], a[1] - r, a[0], a[1] + r, THIN, d, 'axis')      # у окружностей меньше 12 мм - сплошные (ГОСТ 2.303)
     def axis(v, x0, y0, x1, y1): a, b = v.p(x0, y0), v.p(x1, y1); v.s.line(*a, *b, THIN, dashes(math.dist(a, b)), 'axis')
     def bend(v, x0, y0, x1, y1): a, b = v.p(x0, y0), v.p(x1, y1); v.s.line(*a, *b, THIN, dashes(math.dist(a, b), 2), 'bend')

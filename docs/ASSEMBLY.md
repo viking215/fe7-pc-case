@@ -137,7 +137,7 @@ Extra fans do not help the CPU, so there are none. On the first run compare both
 
 - Lengths follow the centre lines of the model; check cable stiffness on a mock-up.
 - Push the 12V-2x6 plug in until it clicks. Only ≈5 mm of its cable stays straight, there is no more room above the card: bend it the flat way only, gently, see step 11.
-- **Earthing.** The frame is earthed through the PSU housing and its 4 screws. Before the first power-on, with the cord in the PSU and its plug out of the wall, check continuity: earth pin of the plug to PSU housing, floor, frame, top, tray. Do not paint or anodise frame, top, floor and side plates: the case is earthed through them, and neither anodising nor powder coat conducts. On the painted parts leave the contact areas bare: threads, countersinks and the underside of the flange on the tray, the underside of the flange on the GPU end bracket, the back of the port plate. Then check every part except the painted end panel: magnets hold it and it is not earthed.
+- **Earthing.** The frame is earthed through the PSU housing and its 4 screws. Before the first power-on, with the cord in the PSU and its plug out of the wall, check continuity: earth pin of the plug to PSU housing, floor, frame, top, tray. Do not paint or anodise frame, top, floor and side plates: the case is earthed through them, and neither anodising nor powder coat conducts. On the painted parts leave the contact areas bare: threads, standoff ends, countersinks and the underside of the flange on the tray, the underside of the flange on the GPU end bracket, the back of the port plate. Then check every part except the painted end panel: magnets hold it and it is not earthed.
 - Do not pinch the cord under a foot. Pull the plug from the wall before plugging or unplugging it at the PSU.
 - If the card is not detected or the system hangs, set the slot to PCIe 4.0 in the BIOS: that is the first test of the riser.
 - Wi-Fi antennas screw straight into the board. SATA and ARGB are not used.
@@ -149,9 +149,9 @@ The 28×20 mm window for the GPU plug has some margin; the plug itself, latch in
 
 The case is sanded as one assembly, before the hardware and the magnets go in (all e).
 
-1. Assemble the frame (step 2), side plates, top (4 × M3×20) and floor (countersunk: 2 × M3×10 on the right, 2 × M3×8 on the left). Leave out port plate, panel and magnets.
+1. Assemble the frame (step 2). Lower the side plates onto the shelf, push them left until they stop, press them outwards and wedge them from inside. Fit the top flush with the posts (4 × M3×20) and the floor (countersunk: 2 × M3×10 on the right, 2 × M3×8 on the left). Leave out port plate, panel and magnets.
 2. If a joint is off by more than ≈0.1 mm, loosen the M4 screws first, shift the post within its clearance and tighten again.
-3. Large faces with a sanding block: the frame will not lie flat on a plate, the floor sticks out 8 mm on both sides and the shelf lugs 3 mm at the rear. The top face with the block or on a plate. Use long strokes that run across the joint, along the long side: P240, P320, P400. R2 edges and window bevel by hand with a soft pad. Remove the step only, 0.1–0.2 mm.
+3. Large faces with a sanding block: the frame will not lie flat on a plate, the floor sticks out 8 mm on both sides and the shelf lugs 3 mm at the rear. Rest the frame on spacers over 8 mm high (drawing 010, note 6). The top face with the block or on a plate. Use long strokes that run across the joint, along the long side: P240, P320, P400. R2 edges and window bevel by hand with a soft pad. Remove the step only, 0.1–0.2 mm.
 4. Keep off the panel recess, the grooves and the port windows. The post is thin next to the motherboard ports: the floor must be screwed on while sanding.
 5. Sand printed covers separately: plastic wears faster than aluminium. The wall is only 1.5 mm at their rounded edges.
 6. Do not take the frame joints apart again. Before the build take off the top, the side plates and the floor: the motherboard goes in without the floor, the card comes from above, the side plates go on after it (steps 3, 10 and 12). When the top goes back on, line it up with a finger before tightening.
@@ -162,6 +162,11 @@ The case is sanded as one assembly, before the hardware and the magnets go in (a
 The same steps with moving parts are on the 3D page, "Assembly". Part numbers are in [PARTS.md](PARTS.md).
 
 Before step 1, after sanding, glue in the magnets: 4 × Ø10×2 into the left post, 2 × Ø6×3 into the slotted cover, one Ø6×3 and 2 × Ø10×2 into the solid cover. Stick 2 rubber pads on each foot.
+
+While the case is still empty, also try two parts in place:
+
+- the port plate with the key holder, no cables yet, in the left post. It must drop into the recess by hand; if it catches, file the edge of the plate or the sides of the holder, up to 0.5 mm;
+- the left foot on the floor, on its own M4×10 screws. The screw ends must not stick out into the PSU recess; if they do, shorten the screw or put a washer under the head. Then take the foot off again: it covers the PSU screws.
 
 1. On the bench: CPU, SSD in the upper M.2 slot. RAM can be tested but comes out again until step 8. Board to tray 4 × M3×6. **Flip the cooler fan:** take off the two wire clips (s, manufacturer's photo), turn it over, clip it back. It must pull air through the fins and blow outwards, to the cover; air leaves on the side with the motor and frame struts. Cooler onto the board, fan to CPU_FAN1. **Plug in the 8-pin CPU cable now**, other end free.
 2. Frame. If you sanded the case, the frame is already assembled: skip this step. Otherwise assemble it lying on a flat plate, slotted-cover side down. Push the shelf tenons into the post grooves until they stop, press the shelf against the post ledges. Start all four M4×20, then tighten to 2 N·m with medium threadlocker. Do not paint or anodise the frame: it is earthed through its joints.
@@ -174,7 +179,7 @@ Before step 1, after sanding, glue in the magnets: 4 × Ø10×2 into the left po
 9. On the bench: remove the card's PCI bracket, keep its 4 screws. Take the two original screws (M3, Torx T4) out of the far end, keep them too, and put the end bracket in their place: start 2 × M3×5.
 10. Pull the GPU plug up through the 28×20 window. Lay the pads. Lower the card from above, 1.2 mm to the left of its place; once it is down, slide it to the right, and the ports enter the windows of the wall. 4 original screws from outside, crosswise. Push the riser slot up onto the contacts, 2 × M3×8 from the front. End bracket 2 × M3×8, then tighten 2 × M3×5 through the window in the left end.
 11. Twist the flat 12V-2x6 a quarter turn in the left pocket, lay it flat above the card, plug it in until it clicks. Bend it only the flat way and without tension: the plug gets ≈5 mm of straight cable, CableMod recommends 35 (s), there is no more room. Check that it is not pressed against the window edge.
-12. Side plates: lower them from above, 3 mm to the right of their place, into the shelf groove, then slide them left into the post groove. Foam strip on the upper tenon. Check the GPU plug first: afterwards it is only reachable with the top off.
+12. Side plates: lower them from above, 3 mm to the right of their place, into the shelf groove, then slide them left into the post groove until they stop. They must sit exactly as they did for sanding: pressed outwards. The tenon has 0.2–0.4 mm of play in the grooves, so put 1–2 layers of thin tape on its inner side. Foam strip on the upper tenon. Check the GPU plug first: afterwards it is only reachable with the top off.
 13. Lower the frame top between the posts, 4 × M3×20 from the ends. It locks the side plates. Screw 3 × M3×6 fully into the frame for the cover magnets, two at the front, one at the rear left. Mains cord from below. Check earth continuity. First power-on, check all fans.
 14. Covers and end panel: see "Fasteners" for how they go on. Shift the panel in its recess until the key does not rub against the opening. Do not press the slotted cover hard: ≈2.6 mm to the fans.
 

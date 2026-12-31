@@ -62,7 +62,7 @@ Blocks: shelf 012. Buy it before milling the shelf.
 ## 5. Power key, RAM, power supply
 
 - [ ] **15a. MX switch flange to the top of the keycap.** Model 16. Holder 017 follows from it: dimension A on its drawing = 15a − 6.7
-- [ ] **15b. Keycap width.** Model 18.2, the opening in the panel is 19
+- [ ] **15b. Keycap width.** Model 18.2, the opening in the panel is 19. Blocks 007 and 016
 - [ ] **16. Height of the RAM module.** Model 34, limit 40
 - [ ] **17a–17c. Position of the mains socket on the PSU.** Model 10.7 / 18.5 / 3.8 (from photos). The cutout in floor 003 follows from it
 - [ ] **PSU housing at the floor: width and thickness.** SFX standard 125 × 63.5, the recess in floor 003 is 125.6 × 64.2

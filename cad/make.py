@@ -4,16 +4,16 @@ import base64, io, math, os, re, shutil, subprocess, sys, tempfile, time
 sys.dont_write_bytecode = True
 import cadquery as cq
 import parts_cad as P, sheets, split_cad as SP, sheets_split, sheet_cad as C, print_cad as Q, sheets_parts, en
-from eskd import project, section, FONT
+from eskd import plain, project, section, FONT
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(os.path.dirname(HERE), 'drawings'); OUT = ROOT + '/cnc'; [os.makedirs(f'{ROOT}/{k}', exist_ok=True) for k in ('cnc', 'laser', 'print')]
 F, L, R, T, B, K = ((0, 0, 1), (1, 0, 0)), ((-1, 0, 0), (0, 0, 1)), ((1, 0, 0), (0, 0, -1)), ((0, 1, 0), (1, 0, 0)), ((0, -1, 0), (1, 0, 0)), ((0, 0, -1), (-1, 0, 0))
 JOB = {'lid': ((-P.TL - P.TGAP, -295, -8), '2 Верх рамы', 2.64, {'g': dict(front=F, left=L, right=R, bottom=B, AA=(*F, 12.35), BB=(*R, 201.95), down=((-1, -1, 1), (1, 0, 1)))}),
        'floor': ((-3, 0, 0), '3 Дно', 2.64, {'g': dict(top=T, left=L, right=R, AA=(*F, 36), BB=(*L, -126.5))})}
 # рама из трёх частей
 SUB = {'left': (0, 0, -8), 'shelf': (-17, -188, -8), 'right': (-298, 0, -8)}
-JOB |= {'left': (SUB['left'], '011 Стойка левая', 2.64, {'g': dict(left=L, right=R, AA=(*F, 12.35), BB=(*T, 285), VV=(*T, 195), GG=(*T, 183.5), DD=(*F, 26))}),
+JOB |= {'left': (SUB['left'], '011 Стойка левая', 2.64, {'g': dict(left=L, right=R, AA=(*F, 12.35), BB=(*T, 285), VV=(*T, 195), GG=(*T, 183.5), DD=(*F, 26), iso=((1, 1, 1), (1, 0, -1)), iso2=((-1, 1, 1), (1, 0, 1)))}),
         'shelf': (SUB['shelf'], '012 Полка', 2.64, {'g': dict(front=F, left=L, right=R, top=T, bottom=B, AA=(*F, [(-10, 100, 31.5), (100, 235, 40.9), (235, 300, 36)]), BB=(*R, 266), up=((-1, 1, 1), (1, 0, 1)), down=((-1, -1, 1), (1, 0, 1)))}),
-        'right': (SUB['right'], '013 Стойка правая', 2.64, {'g': dict(front=F, left=L, right=R, AA=(*F, 28.35), BB=((0, 1, 0), (0, 0, 1), 238.5), VV=((0, 1, 0), (0, 0, 1), 195), GG=((0, 1, 0), (0, 0, 1), 90), DD=(*F, 12.35))})}
+        'right': (SUB['right'], '013 Стойка правая', 2.64, {'g': dict(front=F, left=L, right=R, AA=(*F, 28.35), BB=((0, 1, 0), (0, 0, 1), 238.5), VV=((0, 1, 0), (0, 0, 1), 195), GG=((0, 1, 0), (0, 0, 1), 90), DD=(*F, 12.35), iso=((-1, 1, 1), (1, 0, 1)), iso2=((1, 1, 1), (1, 0, -1)))})}
 num = lambda t: [float(q.replace(',', '.').replace('−', '-').replace('*', '')) for q in str(t).split(';')]
 
 def heavy(m, t):
@@ -61,7 +61,7 @@ def make(n):
     t0 = time.time(); off, name, rho, V = JOB[n]; code = name if n in SUB else '00' + name; out = OUT; w = (getattr(SP, n) if n in SUB else P.PARTS[n])(); so = w.solids().vals()
     assert len(so) == 1 and so[0].isValid(), f'{n}: тело не одно или повреждено'
     b = published(so[0].translate(cq.Vector(*off)), f'{out}/SLAB.000000.{code.split()[0]}.step')
-    G = {g: {k: project(b, *a) if len(a) == 2 else section(b, *a) for k, a in q.items()} for g, q in V.items()}
+    G = {g: {k: (plain if k[:3] == 'iso' else project if len(a) == 2 else section)(b, *a) for k, a in q.items()} for g, q in V.items()}
     f = lambda: getattr(sheets_split if n in SUB else sheets, n)(G); S = f()
     N, bad = check(n, S, b, rho); printpdf(S, f'{out}/СЛАБ.000000.{code}.pdf', f)
     print(f'{name}: концов размеров проверено {N}, ошибок {len(bad)}; {time.time() - t0:.0f} с'); [print('  ', q) for q in bad]
@@ -103,7 +103,7 @@ PART = {
     'holder': ('print', '017', 'Держатель кнопки', Q.holder, (-P.PX - C.LT, -P.KY + 9.5, -P.ZM + 16.5), 1.07, dict(left=L, AA=((0, 1, 0), (0, 0, 1), 9.5)), []),
     'foot': ('print', '004', 'Лапа', Q.foot, (0, Q.TOP, Q.OUT), 1.07, dict(left=L, end=K, topz=((0, 1, 0), (0, 0, 1))), [(0, y + Q.TOP, z + Q.OUT) for z, y in Q.FP]),
     'front': ('print', '005', 'Крышка с прорезями', lambda: P.cover(True), (-3, -3.4, -P.D), 1.07, dict(face=K, left=R, top=((0, 1, 0), (-1, 0, 0)), AA=(*R, 312 - 36.857), BB=(*R, 312 - 13), CC=((0, 1, 0), (-1, 0, 0), 40)), [(x - 3, y - 3.4, 0) for x, y in P.MAG]),
-    'back': ('print', '006', 'Крышка глухая', lambda: P.cover(False), (-3, -3.4, 0), 1.07, dict(face=F, left=L, top=T, AA=(*L, -104), BB=(*L, -16), VV=(*L, -288), CC=(*T, 40)), [(x - 3, y - 3.4, 0) for x, y in (P.MAGB, *P.MAGT)])}
+    'back': ('print', '006', 'Крышка глухая', lambda: P.cover(False), (-3, -3.4, 0), 1.07, dict(face=F, left=L, top=T, AA=(*L, -104), BB=(*L, -16), VV=(*L, -290), CC=(*T, 40)), [(x - 3, y - 3.4, 0) for x, y in (P.MAGB, *P.MAGT)])}
 DXF = {'tray': (C.tray_flat, '009-tray-st1.5'), 'rail': (C.rail_flat, '014-bracket-st1.5'), 'panel': (C.panel, '007-panel-st1.5'), 'plate': (lambda: C.plate(False), '016-plate-al2')}
 
 def part(n):
